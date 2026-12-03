@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Instrument</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+  <h1 class="synth-name">FM Synth</h1>
+  <p class="hint">press 1 · 2 · 3 · 4 to change the sound</p>
+
+  <div class="keys">
+    <div class="cluster wasd">
+      <div class="key" data-key="w">W</div>
+      <div class="key" data-key="a">A</div>
+      <div class="key" data-key="s">S</div>
+      <div class="key" data-key="d">D</div>
+    </div>
+
+    <div class="cluster arrows">
+      <div class="key" data-key="arrowup">↑</div>
+      <div class="key" data-key="arrowleft">←</div>
+      <div class="key" data-key="arrowdown">↓</div>
+      <div class="key" data-key="arrowright">→</div>
+    </div>
+  </div>
+
+  <div class="key-display">play something</div>
+  <p class="hint">hold several keys together · press SPACE to play them all</p>
+
+  <script src="https://unpkg.com/tone@15.1.22/build/Tone.js"></script>
+  <script src="main.js" type="text/javascript"></script>
+</body>
+</html>

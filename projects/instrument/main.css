@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Pixelify+Sans:wght@400..700&display=swap');
+
+/* FM Synth colors are the default */
+:root {
+  --bg: #7327d6;
+  --accent: #e78ae5;
+}
+
+/* the other synths just change the two colors */
+body.membrane { --bg: #d85d47; --accent: #fff3d6; }
+body.am       { --bg: #57a28c; --accent: #30e6b0; }
+body.basic    { --bg: #f1ed6f; --accent: #020203; }
+
+body {
+  background-color: var(--bg);
+  color: var(--accent);
+  font-family: "Doto", sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+.synth-name {
+  font-size: 48px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+.hint {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.keys {
+  display: flex;
+  gap: 80px;
+  margin: 20px 0;
+}
+
+/* WASD and arrows both use the same 3-column layout */
+.cluster {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  grid-template-rows: repeat(2, 80px);
+  gap: 10px;
+}
+
+.key {
+  grid-row: 2; /* every key goes on the bottom row... */
+  border: 4px solid var(--accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  transition: background-color 0.1s, color 0.1s, transform 0.1s;
+}
+
+/* ...except W and the up arrow, which go on top in the middle */
+.wasd .key[data-key="w"],
+.arrows .key[data-key="arrowup"] {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.key.active {
+  background-color: var(--accent);
+  color: var(--bg);
+  transform: scale(1.12);
+}
+
+.key-display {
+  font-size: 100px;
+  min-height: 120px;
+  text-align: center;
+}
