@@ -1,11 +1,9 @@
 let keyDisplay = document.querySelector(".key-display");
 let synthName = document.querySelector(".synth-name");
 
-// PolySynth lets several notes play at the same time
 let synth = new Tone.PolySynth(Tone.FMSynth).toDestination();
 synth.volume.value = -10;
 
-// Which key plays which note
 let notes = {
   a: "C4",
   s: "D4",
@@ -17,7 +15,6 @@ let notes = {
   arrowup: "E5"
 };
 
-// Swap in a new synth and change the page's color theme (colors live in the CSS)
 function changeSynth(type, name, theme) {
   synth.dispose();
   synth = new Tone.PolySynth(type).toDestination();
@@ -26,7 +23,6 @@ function changeSynth(type, name, theme) {
   document.body.className = theme;
 }
 
-// Light up an on-screen key for a moment
 function lightUp(tile) {
   tile.classList.add("active");
   setTimeout(function () {
@@ -39,7 +35,7 @@ async function handleKey(event) {
 
   let key = event.key.toLowerCase();
 
-  // number keys change the synth
+ 
   if (key === "1") {
     changeSynth(Tone.FMSynth, "FM Synth", "fm");
   }
@@ -53,7 +49,7 @@ async function handleKey(event) {
     changeSynth(Tone.Synth, "Basic Synth", "basic");
   }
 
-  // space plays every note at once
+
   else if (key === " ") {
     synth.triggerAttackRelease(Object.values(notes), "4n");
     keyDisplay.textContent = "ALL";
@@ -64,7 +60,7 @@ async function handleKey(event) {
     }
   }
 
-  // any key in the notes list plays its note
+ 
   else if (notes[key]) {
     synth.triggerAttackRelease(notes[key], "8n");
     keyDisplay.textContent = notes[key];
