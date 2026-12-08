@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daily</title>
+    <title>Personal Archive</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet" />
@@ -11,6 +11,7 @@
   </head>
   <body>
 
+    <!-- ========== CHECK-IN (first screen) ========== -->
     <section id="check-in" class="page">
       <button id="reopen-check-in" class="reopen-check-in hidden" onclick="openCheckIn()">Check in?</button>
     </section>
@@ -30,6 +31,7 @@
       </div>
     </div>
 
+    <!-- ========== REMINDER POPUP (shows up randomly after a few minutes) ========== -->
     <div id="reminder-popup" class="popup-backdrop hidden">
       <div class="window-popup">
         <div class="window-bar">
@@ -45,6 +47,7 @@
       </div>
     </div>
 
+    <!-- ========== HOME (three bouncing links) ========== -->
     <section id="home" class="page bounce-stage home-stage hidden">
       <div id="link-notes" class="bouncer home-link" data-vx="93" data-vy="67">
         <button onclick="showPage('notes')">Notes App</button>
@@ -57,6 +60,7 @@
       </div>
     </section>
 
+    <!-- ========== CAMERA ROLL ========== -->
     <section id="camera" class="page camera-page hidden">
       <button class="back-button" onclick="showPage('home')">← Home</button>
       <h1 class="sr-only">Camera Roll</h1>
@@ -113,6 +117,7 @@
       </div>
     </section>
 
+    <!-- ========== SEARCH HISTORY ========== -->
     <section id="search" class="page search-page bounce-stage hidden">
       <button class="back-button" onclick="showPage('home')">← Home</button>
       <h1>Search History</h1>
@@ -146,6 +151,7 @@
       </div>
     </section>
 
+    <!-- ========== NOTES APP ========== -->
     <section id="notes" class="page notes-page hidden">
       <button class="back-button" onclick="showPage('home')">← Home</button>
       <h1>Notes App</h1>

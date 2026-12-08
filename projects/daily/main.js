@@ -4,6 +4,7 @@ let currentPage = "check-in";
 function showPage(name) {
   currentPage = name;
 
+  // hide every page, then show the one we want
   const pages = document.querySelectorAll(".page");
   for (const page of pages) {
     page.classList.add("hidden");
@@ -12,10 +13,9 @@ function showPage(name) {
   newPage.classList.remove("hidden");
 
   startBouncing(newPage);
-  startReminderTimer();
 }
 
-
+// ========== CHECK-IN POPUP ==========
 function closeCheckIn() {
   document.getElementById("check-in-popup").classList.add("hidden");
   document.getElementById("reopen-check-in").classList.remove("hidden");
@@ -32,12 +32,14 @@ function enterSite() {
   startReminderTimer();
 }
 
+// ========== REMINDER POPUP ==========
+// shows up randomly after 4 to 9 minutes
 let reminderTimer;
 
-function  {
+function startReminderTimer() {
   clearTimeout(reminderTimer);
   if (currentPage === "check-in") return; // no reminders on the check-in screen
-  reminderTimer = setTimeout(showReminder, 180000); 
+  reminderTimer = setTimeout(showReminder, 240000 + Math.random() * 300000);
 }
 
 function showReminder() {
@@ -54,6 +56,8 @@ function closeReminder() {
   startReminderTimer();
 }
 
+// ========== BOUNCING ==========
+// moves every .bouncer on the page around, bouncing off the edges
 let bounceFrame;
 
 function startBouncing(page) {
@@ -94,6 +98,7 @@ function startBouncing(page) {
         thing.vx = -Math.abs(thing.vx);
       }
 
+      // bounce off top / bottom
       if (thing.y < 0) {
         thing.y = 0;
         thing.vy = Math.abs(thing.vy);

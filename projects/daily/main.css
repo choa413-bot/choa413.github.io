@@ -1,3 +1,4 @@
+/* ========== BASICS ========== */
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 h1, h2, p, figure { margin: 0; }
@@ -11,6 +12,8 @@ body {
   font-family: "Open Sans", Arial, sans-serif;
 }
 
+/* ========== BOUNCING THINGS ========== */
+/* the area that things bounce around in */
 .bounce-stage {
   position: relative;
   width: 100%;
@@ -18,11 +21,13 @@ body {
   overflow: hidden;
 }
 
+/* anything with this class floats around (movement is in main.js) */
 .bouncer {
   position: absolute;
   width: max-content;
 }
 
+/* ========== CHECK-IN + REMINDER POPUPS ========== */
 .popup-backdrop {
   position: fixed;
   z-index: 100;
@@ -48,6 +53,7 @@ body {
   box-shadow: 0 4px 4px rgb(0 0 0 / 50%);
 }
 
+/* red X button (the X is made from two rotated lines) */
 .close-button {
   position: absolute;
   top: 14px;
@@ -109,11 +115,13 @@ body {
   border: 1px solid #0d0b0b;
 }
 
+/* button "presses down" when clicked */
 .popup-actions button:active {
   transform: translate(3px, 3px);
   box-shadow: 1px 1px 2px rgb(0 0 0 / 25%);
 }
 
+/* "Check in?" text shown in the middle after you close the popup */
 .reopen-check-in {
   position: fixed;
   top: 50%;
@@ -126,6 +134,7 @@ body {
   text-underline-offset: 7px;
 }
 
+/* ========== HOME ========== */
 .home-stage {
   height: 100dvh;
 }
@@ -147,10 +156,12 @@ body {
   text-underline-offset: 8px;
 }
 
+/* where each home link starts (they bounce from here) */
 #link-notes  { left: 8%;  top: 14%; }
 #link-camera { left: 72%; top: 42%; }
 #link-search { left: 25%; top: 76%; }
 
+/* ========== BACK BUTTON (camera, search, notes) ========== */
 .back-button {
   position: fixed;
   z-index: 50;
@@ -163,6 +174,7 @@ body {
   backdrop-filter: blur(5px);
 }
 
+/* ========== CAMERA ROLL ========== */
 .camera-page {
   min-height: 100dvh;
 }
@@ -182,6 +194,7 @@ body {
   background: #eee;
 }
 
+/* wider photos */
 .wide {
   grid-column: span 4;
 }
@@ -193,6 +206,7 @@ body {
   transition: opacity 200ms ease, transform 500ms ease;
 }
 
+/* on hover: photo fades and the caption shows up */
 .photo-tile:hover img {
   opacity: 0.34;
   transform: scale(1.02);
@@ -216,6 +230,7 @@ body {
   opacity: 1;
 }
 
+/* ========== SEARCH HISTORY ========== */
 .search-page {
   height: 100dvh;
 }
@@ -252,6 +267,7 @@ body {
   transform: rotate(-8deg);
 }
 
+/* picture cards: tilted, caption shows on hover */
 .search-card {
   width: clamp(190px, 25vw, 390px);
 }
@@ -299,6 +315,7 @@ body {
   opacity: 1;
 }
 
+/* where each search item starts (they bounce from here) */
 #googled  { left: 5%;  top: 18%; }
 #phrase   { left: 42%; top: 8%; }
 #crashbox { left: 70%; top: 30%; }
@@ -306,6 +323,7 @@ body {
 #binding  { left: 3%;  top: 72%; }
 #zipper   { left: 62%; top: 70%; }
 
+/* ========== NOTES APP ========== */
 .notes-page {
   min-height: 100dvh;
   padding: 54px 4vw 4vw;
@@ -332,6 +350,7 @@ body {
   overflow: hidden;
 }
 
+/* every note is a cropped piece of ONE big picture (img20.png) */
 .note-image {
   position: absolute;
   inset: 0;
@@ -344,6 +363,7 @@ body {
   max-width: none;
 }
 
+/* text area on top of each note (moved/rotated per note below) */
 .note-copy {
   position: absolute;
   inset: 30% 18% 10%;
@@ -369,54 +389,56 @@ body {
   line-height: 1.25;
 }
 
-
+/* --- note 1 --- */
 .note-1 { aspect-ratio: 467 / 449; }
 .note-1 img { width: 488.75%; height: 290.9%; left: -108.26%; top: 7.99%; }
 
-
+/* --- note 2 --- */
 .note-2 { aspect-ratio: 426 / 431; }
 .note-2 img { width: 535.57%; height: 303.02%; left: -325.6%; top: 0; }
 .note-2 .note-copy { inset: 31% 17% 10%; transform: rotate(-4deg); }
 .note-2 p { font-size: clamp(15px, 1.65vw, 30px); line-height: 1.22; }
 
-
+/* --- note 3 (urgent) --- */
 .note-3 { aspect-ratio: 478 / 430; }
 .note-3 img { width: 477.96%; height: 303.72%; left: -377.83%; top: 0; }
 .note-3 .note-copy { inset: 0; overflow: visible; transform: rotate(1deg); text-align: center; }
 .note-3 h2 { position: absolute; top: 34%; left: 13%; width: 64%; margin: 0; }
 .note-3 p { position: absolute; top: 52%; left: 20.5%; width: 49%; font-size: clamp(15px, 1.65vw, 30px); line-height: 1.22; text-align: center; }
 
-
+/* --- note 4 --- */
 .note-4 { aspect-ratio: 467 / 422; }
 .note-4 img { width: 488.75%; height: 309.51%; left: -101.54%; top: -99.58%; }
 .note-4 .note-copy { inset: 22% 19% 12%; transform: rotate(-10deg); }
 
-
+/* --- note 5 --- */
 .note-5 { aspect-ratio: 426 / 455; }
 .note-5 img { width: 535.57%; height: 287.03%; left: -325.6%; top: -90.99%; }
 .note-5 .note-copy { inset: 34% 18% 10%; transform: rotate(-6deg); }
 
-
+/* --- note 6 (interview notes, small text) --- */
 .note-6 { aspect-ratio: 478 / 410; }
 .note-6 img { width: 477.96%; height: 318.54%; left: -377.83%; top: -103.66%; }
 .note-6 .note-copy { inset: 16% 17% 8%; }
 .note-6 p { font-size: clamp(5px, 0.57vw, 9px); }
 
-
+/* --- note 7 --- */
 .note-7 { aspect-ratio: 467 / 422; }
 .note-7 img { width: 488.75%; height: 309.51%; left: -103.81%; top: -198.87%; }
 .note-7 .note-copy { inset: 22% 17% 12%; transform: rotate(2deg); }
 
+/* --- note 8 (cucumber salad, small text) --- */
 .note-8 { aspect-ratio: 426 / 383; }
 .note-8 img { width: 535.57%; height: 340.99%; left: -324.56%; top: -227.3%; }
 .note-8 .note-copy { inset: 12% 18% 8%; transform: rotate(2deg); }
 .note-8 p { font-size: clamp(6px, 0.67vw, 10px); }
 
-
+/* --- note 9 (no text) --- */
 .note-9 { aspect-ratio: 426 / 431; }
 .note-9 img { width: 535.57%; height: 303.02%; left: -431.76%; top: -191.51%; }
 
-
+/* ========== SMALL HELPERS ========== */
+/* text that screen readers can read but isn't shown */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -425,7 +447,7 @@ body {
   clip: rect(0, 0, 0, 0);
 }
 
-
+/* ========== PHONE / SMALL SCREENS ========== */
 @media (max-width: 760px) {
   .window-popup { width: min(94vw, 600px); }
   .window-bar { height: 64px; }
@@ -435,14 +457,14 @@ body {
   .popup-actions { width: 100%; gap: 24px; justify-content: center; }
   .popup-actions button { width: min(36vw, 169px); font-size: 25px; }
 
-
+  /* camera roll becomes 2 columns */
   .photo-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 54vw; }
   .photo-tile, .wide { grid-column: span 1; }
 
   .search-card { width: clamp(145px, 42vw, 230px); }
   .zipper-card, .crashbox-card { width: clamp(160px, 44vw, 250px); }
 
- 
+  /* notes become 1 column */
   .notes-page { padding: 70px 2vw 5vw; }
   .notes-grid { grid-template-columns: 1fr; }
   .note { width: min(100%, 520px); margin: -3vw auto; }
@@ -454,7 +476,8 @@ body {
   .note-8 p { font-size: clamp(8px, 2.2vw, 10px); }
 }
 
-
+/* ========== HIDE / SHOW (used by main.js) ========== */
+/* keep this at the very bottom so it wins over everything above */
 .hidden {
   display: none;
 }
