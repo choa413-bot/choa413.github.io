@@ -29,14 +29,15 @@ function openCheckIn() {
 function enterSite() {
   document.getElementById("check-in-popup").classList.add("hidden");
   showPage("home");
+  startReminderTimer();
 }
 
 let reminderTimer;
 
-function startReminderTimer() {
+function  {
   clearTimeout(reminderTimer);
   if (currentPage === "check-in") return; // no reminders on the check-in screen
-  reminderTimer = setTimeout(showReminder, 240000 + Math.random() * 300000);
+  reminderTimer = setTimeout(showReminder, 180000); 
 }
 
 function showReminder() {
