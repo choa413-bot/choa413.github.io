@@ -1,76 +1,26 @@
-*, *::before, *::after { box-sizing: border-box; }
+* { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 h1, h2, p, figure { margin: 0; }
-button { font: inherit; }
+button { font: inherit; cursor: pointer; }
 
-@font-face {
-  font-family: "Open Sans:Regular";
-  src: url("https://static.figma.com/font/OpenSans_wdth_wght__2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-}
-
-@layer base {
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  body {
-    min-width: 320px;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    background: #fff;
-    color: #000;
-    font-family: "Open Sans:Regular", "Open Sans", Arial, sans-serif;
-    font-variation-settings: "wdth" 100;
-  }
-
-  button {
-    cursor: pointer;
-  }
-}
-
-.app-shell,
-.bounce-stage {
+body {
   min-height: 100dvh;
-  width: 100%;
+  overflow-x: hidden;
+  background: #fff;
+  color: #000;
+  font-family: "Open Sans", Arial, sans-serif;
 }
 
 .bounce-stage {
   position: relative;
+  width: 100%;
+  min-height: 100dvh;
   overflow: hidden;
 }
 
 .bouncer {
   position: absolute;
-  left: 0;
-  top: 0;
   width: max-content;
-  will-change: transform;
-}
-
-.home-stage {
-  height: 100dvh;
-  background: #fff;
-}
-
-.home-link button {
-  background: transparent;
-  border: 0;
-  padding: 16px;
-  color: #000;
-  font-size: clamp(30px, 3.3vw, 50px);
-  line-height: 1.1;
-  white-space: nowrap;
-  transition: color 150ms ease;
-}
-
-.home-link button:hover,
-.home-link button:focus-visible {
-  color: #085be3;
-  text-decoration: underline;
-  text-underline-offset: 8px;
 }
 
 .popup-backdrop {
@@ -166,7 +116,8 @@ button { font: inherit; }
 
 .reopen-check-in {
   position: fixed;
-  inset: 50% auto auto 50%;
+  top: 50%;
+  left: 50%;
   transform: translate(-50%, -50%);
   border: 0;
   background: transparent;
@@ -174,6 +125,31 @@ button { font: inherit; }
   text-decoration: underline;
   text-underline-offset: 7px;
 }
+
+.home-stage {
+  height: 100dvh;
+}
+
+.home-link button {
+  border: 0;
+  padding: 16px;
+  background: transparent;
+  color: #000;
+  font-size: clamp(30px, 3.3vw, 50px);
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.home-link button:hover {
+  color: #085be3;
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+#link-notes  { left: 8%;  top: 14%; }
+#link-camera { left: 72%; top: 42%; }
+#link-search { left: 25%; top: 76%; }
 
 .back-button {
   position: fixed;
@@ -189,39 +165,26 @@ button { font: inherit; }
 
 .camera-page {
   min-height: 100dvh;
-  background: white;
 }
 
 .photo-grid {
   display: grid;
+  grid-template-columns: repeat(12, 1fr);
   grid-auto-rows: 24.5vw;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
   width: 100%;
 }
 
 .photo-tile {
   position: relative;
+  grid-column: span 2;
   min-width: 0;
   overflow: hidden;
   background: #eee;
 }
 
-.photo-tile:nth-child(1),
-.photo-tile:nth-child(2),
-.photo-tile:nth-child(4),
-.photo-tile:nth-child(5),
-.photo-tile:nth-child(6),
-.photo-tile:nth-child(7),
-.photo-tile:nth-child(8),
-.photo-tile:nth-child(9),
-.photo-tile:nth-child(11),
-.photo-tile:nth-child(13),
-.photo-tile:nth-child(14),
-.photo-tile:nth-child(15) { grid-column: span 2; }
-
-.photo-tile:nth-child(3),
-.photo-tile:nth-child(10),
-.photo-tile:nth-child(12) { grid-column: span 4; }
+.wide {
+  grid-column: span 4;
+}
 
 .photo-tile img {
   width: 100%;
@@ -230,8 +193,7 @@ button { font: inherit; }
   transition: opacity 200ms ease, transform 500ms ease;
 }
 
-.photo-tile:hover img,
-.photo-tile:focus-within img {
+.photo-tile:hover img {
   opacity: 0.34;
   transform: scale(1.02);
 }
@@ -247,18 +209,15 @@ button { font: inherit; }
   font-size: clamp(24px, 2.7vw, 40px);
   line-height: 1.18;
   text-align: center;
-  white-space: pre-line;
   transition: opacity 200ms ease;
 }
 
-.photo-tile:hover figcaption,
-.photo-tile:focus-within figcaption {
+.photo-tile:hover figcaption {
   opacity: 1;
 }
 
 .search-page {
   height: 100dvh;
-  background: white;
 }
 
 .search-page > h1 {
@@ -297,18 +256,18 @@ button { font: inherit; }
   width: clamp(190px, 25vw, 390px);
 }
 
-.search-card-2 {
+.zipper-card {
   width: clamp(210px, 28vw, 430px);
 }
 
 .search-card figure {
   position: relative;
   overflow: hidden;
-  transform: rotate(var(--tilt, -9deg));
+  transform: rotate(-9deg);
 }
 
-.search-card-2 figure {
-  --tilt: 10deg;
+.zipper-card figure {
+  transform: rotate(10deg);
 }
 
 .search-card img {
@@ -340,10 +299,16 @@ button { font: inherit; }
   opacity: 1;
 }
 
+#googled  { left: 5%;  top: 18%; }
+#phrase   { left: 42%; top: 8%; }
+#crashbox { left: 70%; top: 30%; }
+#sugar    { left: 12%; top: 36%; }
+#binding  { left: 3%;  top: 72%; }
+#zipper   { left: 62%; top: 70%; }
+
 .notes-page {
   min-height: 100dvh;
   padding: 54px 4vw 4vw;
-  background: white;
 }
 
 .notes-page > h1 {
@@ -355,10 +320,10 @@ button { font: inherit; }
 
 .notes-grid {
   display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 2vw;
   max-width: 1420px;
   margin: 0 auto;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 2vw;
 }
 
 .note {
@@ -379,44 +344,12 @@ button { font: inherit; }
   max-width: none;
 }
 
-.note-1 { aspect-ratio: 467 / 449; }
-.note-1 .note-image img { width: 488.75%; height: 290.9%; left: -108.26%; top: 7.99%; }
-.note-2 { aspect-ratio: 426 / 431; }
-.note-2 .note-image img { width: 535.57%; height: 303.02%; left: -325.6%; top: 0; }
-.note-3 { aspect-ratio: 478 / 430; }
-.note-3 .note-image img { width: 477.96%; height: 303.72%; left: -377.83%; top: 0; }
-.note-4 { aspect-ratio: 467 / 422; }
-.note-4 .note-image img { width: 488.75%; height: 309.51%; left: -101.54%; top: -99.58%; }
-.note-5 { aspect-ratio: 426 / 455; }
-.note-5 .note-image img { width: 535.57%; height: 287.03%; left: -325.6%; top: -90.99%; }
-.note-6 { aspect-ratio: 478 / 410; }
-.note-6 .note-image img { width: 477.96%; height: 318.54%; left: -377.83%; top: -103.66%; }
-.note-7 { aspect-ratio: 467 / 422; }
-.note-7 .note-image img { width: 488.75%; height: 309.51%; left: -103.81%; top: -198.87%; }
-.note-8 { aspect-ratio: 426 / 383; }
-.note-8 .note-image img { width: 535.57%; height: 340.99%; left: -324.56%; top: -227.3%; }
-.note-9 { aspect-ratio: 426 / 431; }
-.note-9 .note-image img { width: 535.57%; height: 303.02%; left: -431.76%; top: -191.51%; }
-
 .note-copy {
   position: absolute;
   inset: 30% 18% 10%;
   overflow: hidden;
   transform: rotate(-1deg);
 }
-
-.note:nth-child(2) .note-copy { inset: 31% 17% 10%; transform: rotate(-4deg); }
-.note:nth-child(3) .note-copy {
-  inset: 0;
-  overflow: visible;
-  transform: rotate(1deg);
-  text-align: center;
-}
-.note:nth-child(4) .note-copy { inset: 22% 19% 12%; transform: rotate(-10deg); }
-.note:nth-child(5) .note-copy { inset: 34% 18% 10%; transform: rotate(-6deg); }
-.note:nth-child(6) .note-copy { inset: 16% 17% 8%; }
-.note:nth-child(7) .note-copy { inset: 22% 17% 12%; transform: rotate(2deg); }
-.note:nth-child(8) .note-copy { inset: 12% 18% 8%; transform: rotate(2deg); }
 
 .note h2 {
   margin-bottom: 2%;
@@ -431,42 +364,58 @@ button { font: inherit; }
   font-size: clamp(18px, 2vw, 30px);
 }
 
-.note:nth-child(3) h2 {
-  position: absolute;
-  top: 34%;
-  left: 13%;
-  width: 64%;
-  margin: 0;
-}
-
-.note:nth-child(3) p {
-  position: absolute;
-  top: 52%;
-  left: 20.5%;
-  width: 49%;
-  margin: 0;
-  text-align: center;
-}
-
 .note p {
-  white-space: pre-line;
   font-size: clamp(7px, 0.85vw, 15px);
   line-height: 1.25;
 }
 
-.note:nth-child(2) p,
-.note:nth-child(3) p {
-  font-size: clamp(15px, 1.65vw, 30px);
-  line-height: 1.22;
-}
 
-.note:nth-child(6) p {
-  font-size: clamp(5px, 0.57vw, 9px);
-}
+.note-1 { aspect-ratio: 467 / 449; }
+.note-1 img { width: 488.75%; height: 290.9%; left: -108.26%; top: 7.99%; }
 
-.note:nth-child(8) p {
-  font-size: clamp(6px, 0.67vw, 10px);
-}
+
+.note-2 { aspect-ratio: 426 / 431; }
+.note-2 img { width: 535.57%; height: 303.02%; left: -325.6%; top: 0; }
+.note-2 .note-copy { inset: 31% 17% 10%; transform: rotate(-4deg); }
+.note-2 p { font-size: clamp(15px, 1.65vw, 30px); line-height: 1.22; }
+
+
+.note-3 { aspect-ratio: 478 / 430; }
+.note-3 img { width: 477.96%; height: 303.72%; left: -377.83%; top: 0; }
+.note-3 .note-copy { inset: 0; overflow: visible; transform: rotate(1deg); text-align: center; }
+.note-3 h2 { position: absolute; top: 34%; left: 13%; width: 64%; margin: 0; }
+.note-3 p { position: absolute; top: 52%; left: 20.5%; width: 49%; font-size: clamp(15px, 1.65vw, 30px); line-height: 1.22; text-align: center; }
+
+
+.note-4 { aspect-ratio: 467 / 422; }
+.note-4 img { width: 488.75%; height: 309.51%; left: -101.54%; top: -99.58%; }
+.note-4 .note-copy { inset: 22% 19% 12%; transform: rotate(-10deg); }
+
+
+.note-5 { aspect-ratio: 426 / 455; }
+.note-5 img { width: 535.57%; height: 287.03%; left: -325.6%; top: -90.99%; }
+.note-5 .note-copy { inset: 34% 18% 10%; transform: rotate(-6deg); }
+
+
+.note-6 { aspect-ratio: 478 / 410; }
+.note-6 img { width: 477.96%; height: 318.54%; left: -377.83%; top: -103.66%; }
+.note-6 .note-copy { inset: 16% 17% 8%; }
+.note-6 p { font-size: clamp(5px, 0.57vw, 9px); }
+
+
+.note-7 { aspect-ratio: 467 / 422; }
+.note-7 img { width: 488.75%; height: 309.51%; left: -103.81%; top: -198.87%; }
+.note-7 .note-copy { inset: 22% 17% 12%; transform: rotate(2deg); }
+
+.note-8 { aspect-ratio: 426 / 383; }
+.note-8 img { width: 535.57%; height: 340.99%; left: -324.56%; top: -227.3%; }
+.note-8 .note-copy { inset: 12% 18% 8%; transform: rotate(2deg); }
+.note-8 p { font-size: clamp(6px, 0.67vw, 10px); }
+
+
+.note-9 { aspect-ratio: 426 / 431; }
+.note-9 img { width: 535.57%; height: 303.02%; left: -431.76%; top: -191.51%; }
+
 
 .sr-only {
   position: absolute;
@@ -476,104 +425,36 @@ button { font: inherit; }
   clip: rect(0, 0, 0, 0);
 }
 
+
 @media (max-width: 760px) {
-  .window-popup {
-    width: min(94vw, 600px);
-  }
+  .window-popup { width: min(94vw, 600px); }
+  .window-bar { height: 64px; }
+  .close-button { top: 9px; right: 10px; width: 48px; height: 48px; }
+  .close-button span { top: 20px; left: 8px; width: 28px; height: 5px; }
+  .window-content { min-height: 280px; padding: 40px 20px; }
+  .popup-actions { width: 100%; gap: 24px; justify-content: center; }
+  .popup-actions button { width: min(36vw, 169px); font-size: 25px; }
 
-  .window-bar {
-    height: 64px;
-  }
 
-  .close-button {
-    top: 9px;
-    right: 10px;
-    width: 48px;
-    height: 48px;
-  }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 54vw; }
+  .photo-tile, .wide { grid-column: span 1; }
 
-  .close-button span {
-    top: 20px;
-    left: 8px;
-    width: 28px;
-    height: 5px;
-  }
+  .search-card { width: clamp(145px, 42vw, 230px); }
+  .zipper-card, .crashbox-card { width: clamp(160px, 44vw, 250px); }
 
-  .window-content {
-    min-height: 280px;
-    padding: 40px 20px;
-  }
-
-  .popup-actions {
-    width: 100%;
-    gap: 24px;
-    justify-content: center;
-  }
-
-  .popup-actions button {
-    width: min(36vw, 169px);
-    font-size: 25px;
-  }
-
-  .photo-grid {
-    grid-auto-rows: 54vw;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .photo-tile:nth-child(n) {
-    grid-column: span 1;
-  }
-
-  .search-card {
-    width: clamp(145px, 42vw, 230px);
-  }
-
-  .search-card-2,
-  .crashbox-card {
-    width: clamp(160px, 44vw, 250px);
-  }
-
-  .notes-page {
-    padding: 70px 2vw 5vw;
-  }
-
-  .notes-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .note {
-    width: min(100%, 520px);
-    margin: -3vw auto;
-  }
-
-  .note h2 {
-    font-size: clamp(18px, 5vw, 24px);
-  }
-
-  .note h2.urgent {
-    font-size: clamp(21px, 6vw, 30px);
-  }
-
-  .note p {
-    font-size: clamp(10px, 3vw, 15px);
-  }
-
-  .note:nth-child(2) p,
-  .note:nth-child(3) p {
-    font-size: clamp(18px, 5.5vw, 30px);
-  }
-
-  .note:nth-child(6) p {
-    font-size: clamp(7px, 1.9vw, 9px);
-  }
-
-  .note:nth-child(8) p {
-    font-size: clamp(8px, 2.2vw, 10px);
-  }
+ 
+  .notes-page { padding: 70px 2vw 5vw; }
+  .notes-grid { grid-template-columns: 1fr; }
+  .note { width: min(100%, 520px); margin: -3vw auto; }
+  .note h2 { font-size: clamp(18px, 5vw, 24px); }
+  .note h2.urgent { font-size: clamp(21px, 6vw, 30px); }
+  .note p { font-size: clamp(10px, 3vw, 15px); }
+  .note-2 p, .note-3 p { font-size: clamp(18px, 5.5vw, 30px); }
+  .note-6 p { font-size: clamp(7px, 1.9vw, 9px); }
+  .note-8 p { font-size: clamp(8px, 2.2vw, 10px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bouncer {
-    will-change: auto;
-  }
+
+.hidden {
+  display: none;
 }

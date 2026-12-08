@@ -3,11 +3,308 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Personal Archive</title>
-    <link rel="stylesheet" href="./main.css" />
+    <title>Daily</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="main.css" />
   </head>
   <body>
-    <div id="app"></div>
-    <script src="./main.js"></script>
+
+    <section id="check-in" class="page">
+      <button id="reopen-check-in" class="reopen-check-in hidden" onclick="openCheckIn()">Check in?</button>
+    </section>
+
+    <div id="check-in-popup" class="popup-backdrop">
+      <div class="window-popup">
+        <div class="window-bar">
+          <button class="close-button" onclick="closeCheckIn()" aria-label="Close"><span></span><span></span></button>
+        </div>
+        <div class="window-content">
+          <h1>Check In?</h1>
+          <div class="popup-actions">
+            <button onclick="enterSite()">Yes</button>
+            <button onclick="closeCheckIn()">No</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="reminder-popup" class="popup-backdrop hidden">
+      <div class="window-popup">
+        <div class="window-bar">
+          <button class="close-button" onclick="closeReminder()" aria-label="Close"><span></span><span></span></button>
+        </div>
+        <div class="window-content">
+          <h1 id="reminder-text"></h1>
+          <div class="popup-actions">
+            <button onclick="closeReminder()">Yes</button>
+            <button onclick="closeReminder()">No</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="home" class="page bounce-stage home-stage hidden">
+      <div id="link-notes" class="bouncer home-link" data-vx="93" data-vy="67">
+        <button onclick="showPage('notes')">Notes App</button>
+      </div>
+      <div id="link-camera" class="bouncer home-link" data-vx="-76" data-vy="54">
+        <button onclick="showPage('camera')">Camera Roll</button>
+      </div>
+      <div id="link-search" class="bouncer home-link" data-vx="108" data-vy="-72">
+        <button onclick="showPage('search')">Search History</button>
+      </div>
+    </section>
+
+    <section id="camera" class="page camera-page hidden">
+      <button class="back-button" onclick="showPage('home')">← Home</button>
+      <h1 class="sr-only">Camera Roll</h1>
+      <div class="photo-grid">
+      <figure class="photo-tile">
+        <img src="images/img1.png" alt="Painted street object" />
+      </figure>
+      <figure class="photo-tile">
+        <img src="images/img2.png" alt="Sketchbook drawing" />
+        <figcaption><p>Me &amp; Izzi<br>Radio show</p></figcaption>
+      </figure>
+      <figure class="photo-tile wide">
+        <img src="images/img3.png" alt="Two friends together" />
+      </figure>
+      <figure class="photo-tile">
+        <img src="images/img4.png" alt="Nara artwork" />
+        <figcaption><p>Nara<br>Exhibit</p></figcaption>
+      </figure>
+      <figure class="photo-tile">
+        <img src="images/img5.png" alt="Minion magnets listing" />
+      </figure>
+      <figure class="photo-tile">
+        <img src="images/img6.png" alt="Colorful fish artwork" />
+      </figure>
+      <figure class="photo-tile">
+        <img src="images/img7.png" alt="Friend holding a drink" />
+      </figure>
+      <figure class="photo-tile">
+        <img src="images/img8.png" alt="Yogurt cigarette packet" />
+        <figcaption><p>greekkkkk<br>yogurt cigs</p></figcaption>
+      </figure>
+      <figure class="photo-tile">
+        <img src="images/img9.png" alt="Friend in a fuzzy hat" />
+      </figure>
+      <figure class="photo-tile wide">
+        <img src="images/img10.png" alt="Cat reaching through a fence" />
+      </figure>
+      <figure class="photo-tile">
+        <img src="images/img11.png" alt="Cat in a shop" />
+      </figure>
+      <figure class="photo-tile wide">
+        <img src="images/img12.png" alt="Two friends posing" />
+      </figure>
+      <figure class="photo-tile">
+        <img src="images/img13.png" alt="Lucky cat figures" />
+      </figure>
+      <figure class="photo-tile">
+        <img src="images/img14.png" alt="Bird on a screen" />
+      </figure>
+      <figure class="photo-tile">
+        <img src="images/img15.png" alt="Penguin shopping bag" />
+        <figcaption><p>I think me and this penguin have some serious resemblance</p></figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section id="search" class="page search-page bounce-stage hidden">
+      <button class="back-button" onclick="showPage('home')">← Home</button>
+      <h1>Search History</h1>
+
+      <div id="googled" class="bouncer search-prompt" data-vx="70" data-vy="38">You googled....</div>
+      <div id="phrase" class="bouncer search-phrase" data-vx="-62" data-vy="57">How to print booklet Indesign?</div>
+
+      <div id="crashbox" class="bouncer crashbox-card" data-vx="46" data-vy="-76">
+        <img src="images/img19.png" alt="Crashbox" />
+      </div>
+
+      <div id="sugar" class="bouncer search-card" data-vx="82" data-vy="-43">
+        <figure>
+          <img src="images/img16.png" alt="The Sugar Cubes" />
+          <figcaption>The Sugar Cubes</figcaption>
+        </figure>
+      </div>
+
+      <div id="binding" class="bouncer search-card" data-vx="-54" data-vy="-78">
+        <figure>
+          <img src="images/img17.png" alt="Book binding" />
+          <figcaption>Book binding</figcaption>
+        </figure>
+      </div>
+
+      <div id="zipper" class="bouncer search-card zipper-card" data-vx="96" data-vy="32">
+        <figure>
+          <img src="images/img18.png" alt="Zipper bracelet" />
+          <figcaption>Zipper Bracelet</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="notes" class="page notes-page hidden">
+      <button class="back-button" onclick="showPage('home')">← Home</button>
+      <h1>Notes App</h1>
+      <div class="notes-grid">
+      <article class="note note-1">
+        <div class="note-image"><img src="images/img20.png" alt="" /></div>
+        <div class="note-copy">
+          <h2>Japan</h2>
+          <p>
+            Eyewear?<br>
+            Glasses<br>
+            Sunglasesv<br>
+            <br>
+            Bra<br>
+            Jewerly<br>
+            Black monolid shaped curler<br>
+            <br>
+            Small vest black<br>
+            Tint q tip<br>
+            Aloe?<br>
+            Feet pads
+          </p>
+        </div>
+      </article>
+      <article class="note note-2">
+        <div class="note-image"><img src="images/img20.png" alt="" /></div>
+        <div class="note-copy">
+          <p>
+            Fix Margins<br>
+            Don ‘t be scared of things overlap<br>
+            Weird Orientations<br>
+            Colors?
+          </p>
+        </div>
+      </article>
+      <article class="note note-3">
+        <div class="note-image"><img src="images/img20.png" alt="" /></div>
+        <div class="note-copy">
+          <h2 class="urgent">URGENT! Due TMRW</h2>
+          <p>
+            Go to Design<br>
+            Lab to finish<br>
+            book binding
+          </p>
+        </div>
+      </article>
+      <article class="note note-4">
+        <div class="note-image"><img src="images/img20.png" alt="" /></div>
+        <div class="note-copy">
+          <p>
+            Walk around koenji<br>
+            <br>
+            Shinjuku park<br>
+            Ueno park<br>
+            Yutenji<br>
+            Harajuku<br>
+            dining bar miss<br>
+            Shimokitzawa<br>
+            <br>
+            Super second street
+          </p>
+        </div>
+      </article>
+      <article class="note note-5">
+        <div class="note-image"><img src="images/img20.png" alt="" /></div>
+        <div class="note-copy">
+          <p>
+            Do you rlly like orbit gum?<br>
+            <br>
+            No it’s just my gum of teh week<br>
+            <br>
+            Pink From joe and the juice<br>
+            <br>
+            Red is ibuprofen<br>
+            <br>
+            From charm hat broke off<br>
+            <br>
+            Once every four months
+          </p>
+        </div>
+      </article>
+      <article class="note note-6">
+        <div class="note-image"><img src="images/img20.png" alt="" /></div>
+        <div class="note-copy">
+          <h2>Issey Interview Notes</h2>
+          <p>
+            The relationship between the wearer and the clothes<br>
+            <br>
+            The product isn’t just the clothes it’s the result of the wearer and the clothes<br>
+            <br>
+            Apoc up to the person to cut it<br>
+            Pleats please<br>
+            Boaboa<br>
+            Homme<br>
+            <br>
+            Invested there’s new and challwngeing<br>
+            Curious person learn things very throughly<br>
+            <br>
+            3 strengths 3 weakness<br>
+            Good relationship previous teachers<br>
+            Good design philosophy<br>
+            Not just the garment for the wearer<br>
+            -&gt; the brand philosophy -&gt; what do I like<br>
+            Ur education and experience in PR<br>
+            -&gt; support issey miyake<br>
+            Editorials<br>
+            Communication and PR
+          </p>
+        </div>
+      </article>
+      <article class="note note-7">
+        <div class="note-image"><img src="images/img20.png" alt="" /></div>
+        <div class="note-copy">
+          <h2>Email Abby and Nate</h2>
+          <p>
+            Jewerly<br>
+            <br>
+            Non ferrous<br>
+            <br>
+            Disability student services<br>
+            <br>
+            Apply early<br>
+            Usually just a statement advisor recommendation<br>
+            2-3<br>
+            Copenhagen<br>
+            Next spring semester is when it would open
+          </p>
+        </div>
+      </article>
+      <article class="note note-8">
+        <div class="note-image"><img src="images/img20.png" alt="" /></div>
+        <div class="note-copy">
+          <h2>Cucumber Salad</h2>
+          <p>
+            slice up cucumbers into bite sized pieces<br>
+            salt cucumbers<br>
+            let sit so water come out<br>
+            squeeze out excess water<br>
+            <br>
+            sauce cucmbers<br>
+            what ever is avaible<br>
+            <br>
+            seasame oil<br>
+            msg<br>
+            soy sauce<br>
+            chili oil<br>
+            rice vinegar<br>
+            gochugaru<br>
+            minced garlic<br>
+            a dash of sugar
+          </p>
+        </div>
+      </article>
+      <article class="note note-9">
+        <div class="note-image"><img src="images/img20.png" alt="" /></div>
+      </article>
+      </div>
+    </section>
+
+    <script src="main.js"></script>
   </body>
 </html>
